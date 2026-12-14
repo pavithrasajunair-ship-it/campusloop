@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
+  ::selection { background: #F2542D; color: #fff; }
+  :focus-visible { outline: 2px solid #F2542D; outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-[15px] font-medium transition
+         active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-black; }
+  .btn-accent  { @apply btn bg-loop text-white hover:bg-loop-deep; }
+  .btn-ghost   { @apply btn border border-line bg-card text-ink hover:border-ink/40; }
+  .btn-sm      { @apply h-9 px-4 text-sm; }
+  .field { @apply w-full rounded-xl border border-line bg-card px-4 h-12 text-[15px] placeholder:text-ink-mute
+           transition focus:border-ink focus:outline-none focus:ring-0; }
+  textarea.field { @apply h-auto py-3 leading-relaxed; }
+  select.field { @apply appearance-none pr-10 bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231C1B19' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-position: right 1rem center; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-xs text-ink-mute; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-ink-mute; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 h-8 text-sm text-ink-soft
+          transition hover:border-ink/40 whitespace-nowrap; }
+  .chip-on { @apply border-ink bg-ink text-paper hover:border-ink; }
+  .panel { @apply rounded-card border border-line bg-card; }
+  .skeleton { @apply relative overflow-hidden bg-line/60; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent;
+          animation: shimmer 1.4s infinite; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
